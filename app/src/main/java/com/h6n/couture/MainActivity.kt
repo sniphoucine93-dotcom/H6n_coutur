@@ -49,7 +49,7 @@ fun CoutureApp() {
                 containerColor = Cream,
                 bottomBar = {
                     NavigationBar(containerColor = Color.White) {
-                        listOf("الرئيسية" to "home", "الموديلات" to "models", "الحاسبة" to "calculator", "التصحيح" to "fix").forEach { (label, key) ->
+                        listOf("الرئيسية" to "home", "الموديلات" to "models", "الباترون" to "patterns", "الحاسبة" to "calculator", "التصحيح" to "fix").forEach { (label, key) ->
                             NavigationBarItem(
                                 selected = page == key,
                                 onClick = { page = key },
@@ -64,7 +64,7 @@ fun CoutureApp() {
                     Header(language) { language = it }
                     when (page) {
                         "models" -> ModelsPage(gender, { gender = it }, chosenColor, { chosenColor = it })
-                        "calculator" -> CalculatorPage()
+                        "patterns" -> PatternsPage()\n                        "calculator" -> CalculatorPage()
                         "fix" -> FixPage()
                         else -> HomePage(
                             onModels = { page = "models" },
