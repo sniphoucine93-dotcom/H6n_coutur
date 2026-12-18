@@ -64,7 +64,8 @@ fun CoutureApp() {
                     Header(language) { language = it }
                     when (page) {
                         "models" -> ModelsPage(gender, { gender = it }, chosenColor, { chosenColor = it })
-                        "patterns" -> PatternsPage()\n                        "calculator" -> CalculatorPage()
+                        "patterns" -> PatternsPage()
+                        "calculator" -> CalculatorPage()
                         "fix" -> FixPage()
                         else -> HomePage(
                             onModels = { page = "models" },
