@@ -123,6 +123,9 @@ private fun HomePage(onModels: () -> Unit, onCalculator: () -> Unit, onFix: () -
                 CategoryCard("أزياء رجالية", "قندورة • جلابية • برنوس", Modifier.weight(1f)) { onGender("رجال"); onModels() }
             }
         }
+        item {
+            CategoryCard("اللباس التراثي الجزائري", "الوهراني • القبائلي • التلمساني • القسنطيني • الشاوي", Modifier.fillMaxWidth()) { onGender("تراث"); onModels() }
+        }
         item { Text("أدوات الخياط", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Ink) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -162,7 +165,17 @@ private val garments = listOf(
     Garment("حجاب طويل", "نساء", "خيارات أطوال وأقمشة انسيابية"),
     Garment("قندورة جزائرية", "رجال", "قصة تقليدية • فتحة صدر"),
     Garment("جلابية رجالية", "رجال", "قصة مريحة • جيوب اختيارية"),
-    Garment("برنوس", "رجال", "قطعة خارجية واسعة • غطاء رأس")
+    Garment("برنوس", "رجال", "قطعة خارجية واسعة • غطاء رأس"),
+    Garment("القندورة الوهرانية", "تراث", "قندورة تقليدية من تراث وهران • تُراجع تفاصيل التطريز والقصة حسب المنطقة والحرفة"),
+    Garment("البلوزة الوهرانية", "تراث", "لباس نسائي تقليدي وهراني • خيارات للصدر والأكمام والتطريز"),
+    Garment("اللباس القبائلي التقليدي", "تراث", "فستان قبائلي بألوان وزخارف تقليدية • حزام وتفاصيل حسب المنطقة"),
+    Garment("القفطان التلمساني", "تراث", "لباس احتفالي تقليدي • تطريز وخامات تحتاج مرجعاً حرفياً"),
+    Garment("الشدة التلمسانية", "تراث", "طقم عروس تقليدي متعدد القطع • يُعرض كملف تراثي مستقل"),
+    Garment("القندورة القسنطينية", "تراث", "قندورة تقليدية مطرزة • تُوثق اختلافات القص والتزيين"),
+    Garment("الملحفة الشاوية", "تراث", "لباس تقليدي نسائي من الأوراس • طريقة اللف والتثبيت تختلف"),
+    Garment("الحايك الجزائري", "تراث", "لباس تقليدي خارجي • دليل لفّ وطيّ وحفظ القماش"),
+    Garment("الفوطة القبائلية", "تراث", "قطعة نسيج تقليدية • مقاسات وطرق ربط متنوعة"),
+    Garment("البرنوس التقليدي", "تراث", "لباس خارجي جزائري • خيارات الصوف والوبر والغطاء")
 )
 
 @Composable
@@ -173,8 +186,8 @@ private fun ModelsPage(gender: String, onGender: (String) -> Unit, chosenColor: 
         item { Text("كتالوج الموديلات", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("نساء", "رجال").forEach { g ->
-                    FilterChip(selected = gender == g, onClick = { onGender(g) }, label = { Text("أزياء $g") })
+                listOf("نساء", "رجال", "تراث").forEach { g ->
+                    FilterChip(selected = gender == g, onClick = { onGender(g) }, label = { Text(if (g == "تراث") "التراث الجزائري" else "أزياء $g") })
                 }
             }
         }
