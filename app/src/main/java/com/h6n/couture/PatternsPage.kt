@@ -15,7 +15,10 @@ import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.max
 
-private val PatternInk = Color(0xFF20333A)\nprivate val PatternTeal = Color(0xFF287C78)\n\nprivate data class DraftMeasurement(val label: String, val value: String, val update: (String) -> Unit)
+private val PatternInk = Color(0xFF20333A)
+private val PatternTeal = Color(0xFF287C78)
+
+private data class DraftMeasurement(val label: String, val value: String, val update: (String) -> Unit)
 
 private data class DraftPiece(val name: String, val width: Double, val height: Double, val note: String)
 
