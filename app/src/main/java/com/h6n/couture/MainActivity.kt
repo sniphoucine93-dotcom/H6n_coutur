@@ -53,7 +53,7 @@ fun CoutureApp() {
                             NavigationBarItem(
                                 selected = page == key,
                                 onClick = { page = key },
-                                icon = { Text(when(key) { "home" -> "⌂"; "models" -> "✂"; "calculator" -> "▦"; else -> "✓" }, fontSize = 20.sp) },
+                                icon = { Text(when(key) { "home" -> "⌂"; "models" -> "✂"; "patterns" -> "📐"; "calculator" -> "▦"; else -> "✓" }, fontSize = 20.sp) },
                                 label = { Text(label, fontSize = 11.sp) }
                             )
                         }
@@ -68,6 +68,7 @@ fun CoutureApp() {
                         "fix" -> FixPage()
                         else -> HomePage(
                             onModels = { page = "models" },
+                            onPatterns = { page = "patterns" },
                             onCalculator = { page = "calculator" },
                             onFix = { page = "fix" },
                             onGender = { gender = it }
@@ -103,7 +104,7 @@ private fun Header(language: String, onLanguage: (String) -> Unit) {
 }
 
 @Composable
-private fun HomePage(onModels: () -> Unit, onCalculator: () -> Unit, onFix: () -> Unit, onGender: (String) -> Unit) {
+private fun HomePage(onModels: () -> Unit, onPatterns: () -> Unit, onCalculator: () -> Unit, onFix: () -> Unit, onGender: (String) -> Unit) {
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFE5EEE8)), shape = RoundedCornerShape(22.dp)) {
