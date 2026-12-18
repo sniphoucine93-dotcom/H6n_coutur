@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.max
 
-private data class DraftMeasurement(val label: String, val value: String, val update: (String) -> Unit)
+private val PatternInk = Color(0xFF20333A)\nprivate val PatternTeal = Color(0xFF287C78)\n\nprivate data class DraftMeasurement(val label: String, val value: String, val update: (String) -> Unit)
 
 private data class DraftPiece(val name: String, val width: Double, val height: Double, val note: String)
 
@@ -81,7 +81,7 @@ fun PatternsPage() {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text("مولّد الباترونات الأساسية", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
+            Text("مولّد الباترونات الأساسية", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = PatternInk)
             Text("أدخل القياسات بالسنتيمتر ثم أنشئ مسودة أبعاد للقطعة. ابدأ بعينة قماش قبل القص النهائي.", color = Color.Gray, fontSize = 13.sp)
         }
         item {
@@ -95,7 +95,7 @@ fun PatternsPage() {
         item {
             Card(shape = RoundedCornerShape(18.dp)) {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Text("قياسات الجسم", fontWeight = FontWeight.Bold, color = Ink, fontSize = 17.sp)
+                    Text("قياسات الجسم", fontWeight = FontWeight.Bold, color = PatternInk, fontSize = 17.sp)
                     fields.forEach { field ->
                         OutlinedTextField(
                             value = field.value,
@@ -127,22 +127,22 @@ fun PatternsPage() {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFE7F0EB)), shape = RoundedCornerShape(18.dp)) {
                     Column(Modifier.fillMaxWidth().padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("نتيجة المسودة — $garment", fontWeight = FontWeight.Bold, color = Ink, fontSize = 18.sp)
-                        Text("عرض ربع الجسم مع الراحة: ${fmt(bodyQuarter)} سم", color = Ink)
-                        Text("عمق حفرة الإبط التقديري: ${fmt(armhole)} سم", color = Ink)
-                        Text("عرض الكتف لكل جهة: ${fmt(sh / 2.0)} سم", color = Ink)
-                        Text("عرض الرقبة: ${fmt(neckWidth)} سم", color = Ink)
-                        Text("بدل الخياطة المقترح: 1.5 سم | ثنية الأسفل: 3–4 سم", color = Ink)
+                        Text("نتيجة المسودة — $garment", fontWeight = FontWeight.Bold, color = PatternInk, fontSize = 18.sp)
+                        Text("عرض ربع الجسم مع الراحة: ${fmt(bodyQuarter)} سم", color = PatternInk)
+                        Text("عمق حفرة الإبط التقديري: ${fmt(armhole)} سم", color = PatternInk)
+                        Text("عرض الكتف لكل جهة: ${fmt(sh / 2.0)} سم", color = PatternInk)
+                        Text("عرض الرقبة: ${fmt(neckWidth)} سم", color = PatternInk)
+                        Text("بدل الخياطة المقترح: 1.5 سم | ثنية الأسفل: 3–4 سم", color = PatternInk)
                     }
                 }
             }
-            item { Text("أجزاء الباترون", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Ink) }
+            item { Text("أجزاء الباترون", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = PatternInk) }
             items(pieces.size) { index ->
                 val piece = pieces[index]
                 Card(shape = RoundedCornerShape(15.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text(piece.name, fontWeight = FontWeight.Bold, color = Teal, fontSize = 16.sp)
-                        Text("العرض المبدئي: ${fmt(piece.width)} سم  •  الطول: ${fmt(piece.height)} سم", color = Ink)
+                        Text(piece.name, fontWeight = FontWeight.Bold, color = PatternTeal, fontSize = 16.sp)
+                        Text("العرض المبدئي: ${fmt(piece.width)} سم  •  الطول: ${fmt(piece.height)} سم", color = PatternInk)
                         Text(piece.note, color = Color.DarkGray, fontSize = 12.sp)
                     }
                 }
@@ -150,15 +150,15 @@ fun PatternsPage() {
             item {
                 Card(shape = RoundedCornerShape(15.dp)) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text("تقدير استهلاك القماش", fontWeight = FontWeight.Bold, color = Ink)
-                        Text("${fmt(clothMeters)} متر تقريباً", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Teal)
+                        Text("تقدير استهلاك القماش", fontWeight = FontWeight.Bold, color = PatternInk)
+                        Text("${fmt(clothMeters)} متر تقريباً", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = PatternTeal)
                         Text("التقدير مبدئي فقط؛ يتغير مع عرض القماش، اتساع القصة، التطريز، الجيوب، اتجاه النقشة وتوزيع القطع.", fontSize = 12.sp, color = Color.Gray)
                     }
                 }
             }
             item {
-                Text("ترتيب العمل", fontWeight = FontWeight.Bold, color = Ink)
-                Text("1) ارسم الأمام والخلف على ورق الباترون. 2) أضف بدل الخياطة والثنيات. 3) طابق طول الكتفين والجوانب وفتحة الإبط. 4) قص عينة تجريبية. 5) جرّب الحركة والجلوس وارسم التصحيحات قبل القماش الأصلي.", color = Ink, lineHeight = 22.sp)
+                Text("ترتيب العمل", fontWeight = FontWeight.Bold, color = PatternInk)
+                Text("1) ارسم الأمام والخلف على ورق الباترون. 2) أضف بدل الخياطة والثنيات. 3) طابق طول الكتفين والجوانب وفتحة الإبط. 4) قص عينة تجريبية. 5) جرّب الحركة والجلوس وارسم التصحيحات قبل القماش الأصلي.", color = PatternInk, lineHeight = 22.sp)
             }
         }
         item {
